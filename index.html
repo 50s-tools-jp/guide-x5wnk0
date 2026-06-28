@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AI×デジタル副業ガイド｜40代・50代・60代向け</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f0e9;
+  --panel:#fbfaf6;
+  --ink:#2b2a26;
+  --ink-soft:#6b6657;
+  --teal:#2c4a7c;
+  --teal-deep:#1d3559;
+  --teal-soft:#e8edf5;
+  --gold:#c2972e;
+  --line:#e2ddd0;
+  --warm:#b5673f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  background:var(--bg);color:var(--ink);
+  line-height:1.85;font-size:16px;
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px 70px}
+.screen{display:none}
+.screen.active{display:block}
+.maru{font-family:"Zen Maru Gothic",sans-serif}
+
+header{text-align:center;padding:46px 14px 10px}
+.eyebrow{
+  display:inline-block;font-size:15px;letter-spacing:.08em;
+  color:var(--teal);font-weight:700;background:var(--teal-soft);
+  padding:7px 18px;border-radius:20px;margin-bottom:16px;
+}
+header h1{
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:700;
+  font-size:30px;line-height:1.45;letter-spacing:.01em;margin-top:4px;
+}
+header h1 .accent{color:var(--teal)}
+.lead{font-size:14.5px;color:var(--ink-soft);margin-top:18px;line-height:1.9}
+
+.entries{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.entry{
+  text-align:left;background:var(--panel);border:1.5px solid var(--line);
+  border-radius:16px;padding:22px;cursor:pointer;transition:.18s;
+  display:flex;align-items:center;gap:16px;width:100%;
+}
+.entry:hover{border-color:var(--teal);background:var(--teal-soft)}
+.entry .ico{
+  flex:none;width:46px;height:46px;border-radius:12px;background:var(--teal);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.entry .txt b{font-family:"Zen Maru Gothic",sans-serif;font-size:17px;display:block}
+.entry .txt span{font-size:13px;color:var(--ink-soft)}
+
+.sublinks{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.sublink{
+  flex:1;min-width:150px;text-align:center;font-size:13.5px;font-weight:500;
+  background:var(--panel);border:1.5px solid var(--line);border-radius:12px;
+  padding:15px 13px;cursor:pointer;color:var(--teal-deep);transition:.18s;font-family:inherit;
+}
+.sublink:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:26px 22px;margin-top:20px;
+}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px}
+.btn-text{
+  background:none;border:none;color:var(--ink-soft);font-size:13px;
+  cursor:pointer;padding:6px 4px;font-family:inherit;
+}
+.btn-text:hover{color:var(--teal)}
+
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.metric{
+  font-size:12.5px;background:var(--teal-soft);color:var(--teal-deep);
+  padding:6px 12px;border-radius:8px;
+}
+.metric b{font-weight:700}
+.stars{color:var(--gold);letter-spacing:1px}
+.stars .off{color:var(--line)}
+
+.cardlist{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.gcard{
+  text-align:left;background:var(--panel);border:1.5px solid var(--line);
+  border-radius:14px;padding:18px;cursor:pointer;transition:.18s;width:100%;
+}
+.gcard:hover{border-color:var(--teal);background:var(--teal-soft)}
+.gcard .gname{font-family:"Zen Maru Gothic",sans-serif;font-size:16px;font-weight:700}
+.gcard .gcatch{font-size:13px;color:var(--ink-soft);margin:5px 0 10px}
+
+.btn-main{
+  display:block;width:100%;text-align:center;background:var(--teal);color:#fff;
+  border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:700;
+  font-family:"Zen Maru Gothic",sans-serif;cursor:pointer;margin-top:24px;transition:.18s;
+}
+.btn-main:hover{background:var(--teal-deep)}
+
+.note{font-size:11.5px;color:#9b9484;line-height:1.85;margin-top:30px;padding:0 6px}
+footer{text-align:center;font-size:11.5px;color:#b3ac9c;margin-top:26px}
+h2.sec{font-family:"Zen Maru Gothic",sans-serif;font-size:21px;margin-bottom:6px}
+.sec-lead{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 詳細画面 */
+.block{margin-top:22px}
+.block h3{
+  font-family:"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:700;
+  color:var(--teal-deep);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);
+}
+.block h3.ok{color:var(--teal);border-color:var(--teal-soft)}
+.block h3.ng{color:var(--ink-soft);border-color:var(--line)}
+.block h3.warn{color:var(--warm);border-color:#eaddd5}
+.ptxt{font-size:14px;line-height:1.85;color:var(--ink-soft)}
+.dlist{list-style:none}
+.dlist li{font-size:13.5px;line-height:1.8;padding-left:18px;position:relative;color:var(--ink-soft);margin-bottom:7px}
+.dlist li::before{content:"";position:absolute;left:3px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.block.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.block.two{grid-template-columns:1fr;gap:0}.block.two>div:last-child{margin-top:18px}}
+
+.aibox{background:var(--teal-soft);border:1px solid #cfe0dd;border-radius:12px;padding:16px 18px;margin-top:22px}
+.ailabel{font-family:"Zen Maru Gothic",sans-serif;font-size:13px;font-weight:700;color:var(--teal-deep);margin-bottom:7px}
+.aibox p{font-size:13.5px;line-height:1.85;color:var(--ink)}
+
+.goalbox{background:#fff;border:1.5px dashed var(--teal);border-radius:12px;padding:15px 18px;margin-top:22px;text-align:center}
+.goallabel{font-size:11.5px;letter-spacing:.08em;color:var(--teal);font-weight:700;margin-bottom:6px}
+.goaltxt{font-family:"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+
+.rmap{counter-reset:rm;list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.rmap li{font-size:13.5px;line-height:1.75;color:var(--ink-soft);padding-left:30px;position:relative;counter-increment:rm}
+.rmap li::before{content:counter(rm);position:absolute;left:0;top:1px;width:21px;height:21px;background:var(--teal);color:#fff;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Zen Maru Gothic",sans-serif}
+
+.platforms{font-size:13px;color:var(--ink-soft);margin-top:22px;text-align:center;line-height:1.8}
+.platforms b{color:var(--teal-deep);font-weight:700}
+
+.introbox{background:#fbf6ea;border:1px solid #ecd9b0;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.8;color:#6b5a36}
+
+.adv-label{font-family:"Zen Maru Gothic",sans-serif;font-size:12.5px;letter-spacing:.08em;color:var(--ink-soft);margin:20px 0 4px;display:flex;align-items:center;gap:10px}
+.adv-label::before,.adv-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 上級者バッジ */
+.advtag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--warm);padding:2px 9px;border-radius:20px;margin-left:8px;vertical-align:middle;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+.advtag.light{background:rgba(255,255,255,.25)}
+/* 詳細のジャンル名 帯 */
+.detail-head{background:linear-gradient(135deg,var(--teal),var(--teal-deep));border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.dhname{color:#fff;font-size:21px;font-weight:700;margin:0;line-height:1.4}
+/* 向き不向きを色分け囲みに */
+.block.two>div{border-radius:12px;padding:14px 16px}
+.block.two .okbox{background:var(--teal-soft);border:1px solid #cfe0dd}
+.block.two .ngbox{background:#f6efe9;border:1px solid #e8d9cb}
+.block.two h3{border:none;padding-bottom:4px;margin-bottom:8px}
+.block.two h3.ok{color:var(--teal-deep)}
+.block.two h3.ng{color:var(--warm)}
+.moneybox{background:#fbf6ea;border:1px solid #ecd9b0;border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:18px}
+.moneybox .mlabel{font-family:"Zen Maru Gothic",sans-serif;font-size:13.5px;font-weight:700;color:#9a7414;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.moneybox p{font-size:14px;line-height:1.85;color:var(--ink)}
+.pitbox{background:#f7ece6;border:1px solid #e6cfc2;border-left:4px solid var(--warm);border-radius:10px;padding:16px 18px;margin-top:22px}
+.pitbox .plabel{font-family:"Zen Maru Gothic",sans-serif;font-size:13.5px;font-weight:700;color:var(--warm);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.pitbox ul{list-style:none}
+.pitbox li{font-size:13.5px;line-height:1.8;padding-left:24px;position:relative;color:#5e4c42;margin-bottom:9px}
+.pitbox li::before{content:"!";position:absolute;left:0;top:1px;width:17px;height:17px;background:var(--warm);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.svgi{width:16px;height:16px;flex:none}
+.block h3{display:flex;align-items:center;gap:7px}
+.intro-lead{font-size:14px;line-height:1.95;color:var(--ink-soft);margin:4px 2px 22px}
+.skcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin-top:14px;position:relative}
+.skcard .sknum{position:absolute;top:-12px;left:18px;width:34px;height:34px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:17px}
+.skcard .skhead{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:18.5px;color:var(--teal-deep);margin:15px 0 11px;padding-left:42px;min-height:24px;display:flex;align-items:center}
+.skcard p{font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+.skclose{background:#fbfaf6;border:1.5px solid var(--teal);border-radius:14px;padding:22px;margin-top:22px;font-size:14px;line-height:2;color:var(--ink)}
+.skclose b{color:var(--teal-deep);font-weight:700}
+
+.sk-a .sknum{background:linear-gradient(135deg,#3a5a8c,#1d3559)}
+.sk-a .skhead{color:#2c4a7c}
+.sk-b .sknum{background:linear-gradient(135deg,#3f8a83,#234f4b)}
+.sk-b .skhead{color:#2f6b66}
+.sk-c .sknum{background:linear-gradient(135deg,#d4ad4e,#a8801f)}
+.sk-c .skhead{color:#9a7414}
+.sk-d .sknum{background:linear-gradient(135deg,#c8825c,#a8542f)}
+.sk-d .skhead{color:#b5673f}
+
+.qcount{font-size:12px;color:var(--ink-soft)}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;font-weight:700;line-height:1.6;margin-bottom:18px}
+.qopts{display:flex;flex-direction:column;gap:11px}
+.qopt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14.5px;line-height:1.7;color:var(--ink);cursor:pointer;transition:.18s;font-family:inherit}
+.qopt:hover{border-color:var(--teal);background:var(--teal-soft)}
+.qother-label{text-align:center;font-size:13.5px;color:var(--teal-deep);cursor:pointer;padding:14px;margin-top:14px;border:1px dashed var(--line);border-radius:12px;font-weight:500}
+.qother-label:hover{background:var(--teal-soft);border-color:var(--teal)}
+
+.gcard{position:relative}
+.cattag{display:inline-block;font-size:11px;font-weight:700;color:#fff;padding:3px 10px;border-radius:6px;margin-bottom:8px;font-family:"Zen Maru Gothic",sans-serif;letter-spacing:.03em}
+.cattag-make{background:#2c4a7c}
+.cattag-write{background:#2f6b66}
+.cattag-recommend{background:#a8801f}
+.cattag-adv{background:#5a3d30}
+
+.dh-make{background:linear-gradient(135deg,#3a5a8c,#1d3559)}
+.dh-write{background:linear-gradient(135deg,#3f8a83,#234f4b)}
+.dh-recommend{background:linear-gradient(135deg,#c9a648,#a8801f)}
+.dh-adv{background:linear-gradient(135deg,#6b4a3a,#4a2f24)}
+
+.advreason{background:#f3ece8;border:1px solid #ddccc2;border-left:4px solid #5a3d30;border-radius:10px;padding:13px 16px;margin-bottom:14px;font-size:13px;line-height:1.8;color:#5a4438}
+.advreason b{display:block;font-family:"Zen Maru Gothic",sans-serif;color:#4a2f24;margin-bottom:4px;font-size:13px}
+
+.aboutclose{background:#fbfaf6;border:1.5px solid var(--teal);border-radius:14px;padding:22px;margin-top:22px;font-size:14px;line-height:2;color:var(--ink)}
+
+.about-h{font-size:17px;color:var(--teal-deep);background:var(--teal-soft);border:none;border-left:5px solid var(--teal);border-radius:8px;padding:11px 16px;margin-bottom:12px}
+
+.sublabel{display:block;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;letter-spacing:.04em;font-family:"Zen Maru Gothic",sans-serif}
+
+.sublink{display:flex;align-items:center;gap:11px;text-align:left}
+.subicon{width:26px;height:26px;flex:none;color:var(--teal)}
+.subtxt{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== トップ ===== -->
+<div class="screen active" id="home">
+  <header>
+    <div class="eyebrow maru">他では語られないリアルがわかる</div>
+    <h1 class="maru">AI×デジタル<br><span class="accent">副業ガイド</span></h1>
+    <p class="lead">40〜60代に向けて、AIとできるデジタル副業を、ジャンル別に詳しくまとめています。はじめてからの「知らなかった」を少しでも減らして、遠回りしないために。他ではめったに語られない、現実的なリスクや大変さについて、包み隠さず正直にお伝えします。</p>
+  </header>
+  <div class="entries">
+    <button class="entry" onclick="startQuiz()">
+      <span class="ico maru">?</span>
+      <span class="txt"><b>やりたいことから選ぶ</b><span>「作る・書く・紹介する」から、あなたの希望に近いジャンルを見つけます</span></span>
+    </button>
+    <button class="entry" onclick="show('list')">
+      <span class="ico maru">≡</span>
+      <span class="txt"><b>一覧から選ぶ</b><span>全11ジャンルを並べて、始めやすさ・稼ぐ難しさを見比べられます</span></span>
+    </button>
+  </div>
+  <div class="sublinks">
+    <button class="sublink" onclick="show('shukyaku')"><svg class="subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><path d="M4 11l-1.5-1.5M20 11l1.5-1.5M4 15l-2 .5M20 15l2 .5"/></svg><span class="subtxt"><span class="sublabel">とっても大事</span>作って終わりじゃない「集客」の話</span></button>
+    <button class="sublink" onclick="show('about')"><svg class="subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6.5C10.5 5.3 8.5 5 6 5.2v12c2.5-.2 4.5.1 6 1.3M12 6.5c1.5-1.2 3.5-1.5 6-1.3v12c-2.5-.2-4.5.1-6 1.3M12 6.5v12"/></svg><span class="subtxt"><span class="sublabel">まずはここから</span>このガイドの読み方・指標の見方</span></button>
+  </div>
+  <p class="note">※このガイドは、運営者自身の経験と調べた情報をもとにした「目安」です。収益を保証するものではなく、難しさや数字は市場や時期によって変わります。<br>
+  ※各サービスの料金やルールは変わることがあるため、始める前に必ず公式の最新情報をご確認ください。複数のツールに課金すると費用がふくらみます。まずは最低限から始めるのがおすすめです。<br>
+  ※お勤めの方は、副業が就業規則に反しないかご確認ください。また、副業の所得が一定額を超えると確定申告が必要になる場合があります（税制は変わることがあるため、最新の情報をご確認ください）。<br>
+  ※最終的な判断は、ご自身でお願いします。</p>
+  <footer>50代からのAIライフ ／ AI×デジタル副業ガイド</footer>
+</div>
+
+<!-- ===== 質問 ===== -->
+<div class="screen" id="quiz">
+  <div class="nav">
+    <button class="btn-text" onclick="show('home')">← 最初に戻る</button>
+    <span class="qcount"></span>
+  </div>
+  <div class="panel" id="quizBody"></div>
+</div>
+
+<!-- ===== 絞り込み結果 ===== -->
+<div class="screen" id="qresult">
+  <div class="nav"><button class="btn-text" onclick="startQuiz()">← もう一度絞り込む</button></div>
+  <div class="detail-head"><h2 class="maru dhname">あなたの希望に近いジャンル</h2></div>
+  <p class="sec-lead">選んだ希望に合うジャンルです。気になるものをタップすると、詳しい現実が見られます。</p>
+  <div class="cardlist" id="qresultList"></div>
+  <div class="qother-label" onclick="toggleOther()" id="qotherToggle">＋ ほかのジャンルも見る</div>
+  <div class="cardlist" id="qotherList" style="display:none"></div>
+  <button class="btn-main" onclick="show('home')" style="background:transparent;color:var(--teal-deep);border:1.5px solid var(--line)">最初の画面に戻る</button>
+</div>
+
+<!-- ===== 一覧 ===== -->
+<div class="screen" id="list">
+  <div class="nav"><button class="btn-text" onclick="show('home')">← 最初に戻る</button></div>
+  <h2 class="sec maru">ジャンル一覧</h2>
+  <p class="sec-lead">気になるジャンルをタップすると、詳しい現実が見られます。</p>
+  <div class="cardlist" id="cardlist"></div>
+  </div>
+
+  <!-- ===== 詳細 ===== -->
+<div class="screen" id="detail">
+  <div class="nav"><button class="btn-text" onclick="show('list')">← 一覧に戻る</button></div>
+  <div id="detailBody"></div>
+</div>
+
+<!-- ===== 集客 ===== -->
+<div class="screen" id="shukyaku">
+  <div class="nav"><button class="btn-text" onclick="show('home')">← 最初に戻る</button></div>
+  <div class="detail-head"><h2 class="maru dhname">作って終わりじゃない、「集客」の話</h2></div>
+  <p class="intro-lead">「作って並べれば売れる」「公開したら見てもらえる」——もし本当にそうなら、こんなに楽なことはありません。でも現実は、作ることより、そのあとが大事なのです。<br><br>「〇〇販売で月〇〇万円！」「AIで簡単に作れる〇〇」——作り方だけを教える情報はあふれているけれど、その先にそびえ立つ、もっと高い壁は、あまり語られません。それが「集客＝どうやって見てもらうか」です。どのジャンルを選んでも避けて通れず、ジャンルの特性と集客、どちらも理解しておくことが、遠回りのようで近道になります。<br><br>集客には、実は4つの考え方があります。多くの人が「集客＝SNSで宣伝」だと思っていますが、地味な残り3つの方が、効くことも多いのです。ぜひ知っておいてください！</p>
+
+  <div class="skcard sk-a">
+    <div class="sknum">A</div>
+    <div class="skhead">外から連れてくる</div>
+    <p>別の場所（SNSやピンタレスト、検索）から、自分のショップや作品、投稿に人を連れてくる方法。InstagramやThreads、X、TikTok、ピンタレスト、YouTube、noteなどで発信して、そこから興味を持った人を誘導します。一番一般的にイメージしやすい集客で、うまくいけば一気に人が来ます。ただし、その発信自体を見つけてもらうのが難しい。SNSを育てるのは、実はそれだけで「もう一つの副業」くらい大変です。だけど「継続する」ことがこの集客方法のポイントになります。それが難しくて断念する人が多い中、継続できればそれは大きな強みになります。また、ピンタレストは比較的取り組みやすく、画像を「ピン」として置いておく（登録する）だけなので、画像系の販売と非常に相性がいいです。自分がやりやすく続けやすいものを選んで継続しましょう！</p>
+  </div>
+
+  <div class="skcard sk-b">
+    <div class="sknum">B</div>
+    <div class="skhead">検索で見つけてもらう</div>
+    <p>買う気・知りたい気で検索している人に、見つけてもらう方法。Etsyやアマゾン、各販売サイトやまとめサイトの「中の検索」も、Googleでブログやnote記事を見つけてもらうのも、同じ考え方です。お客さんは「白髪染めトリートメント」のように、買う気で具体的に検索してきます。そこで見つけてもらえれば、買ってもらえる確率が高い。タイトルやタグに、お客さんが検索しそうな言葉をいかに的確に入れるのかが基本。地味だけど、買う気のある人に直接届くので、実はとても効率がいい。派手さはないけれど、外から連れてくるより、こちらの方が「売れる人」に届きやすいことも多いです。</p>
+  </div>
+
+  <div class="skcard sk-c">
+    <div class="sknum">C</div>
+    <div class="skhead">来た人を逃さない</div>
+    <p>せっかく人が見に来ても、買ってもらえなければ意味がない。来た人が「これなら買おう」と思える状態を整える方法です。一番大きいのが、レビューや実績です。同じ商品が2つあって、片方はレビュー多数、片方はゼロなら、誰でもレビューがある方を選びます。最初のレビューを得るまでが、一番の難所です。買ってもらわなければレビューは増えませんが、実績が出てきたときにはこのことを意識しておくことが大事ですので、購入者がレビューを書いてくれやすいようにする工夫も大切です。ほかにも、分かりやすい商品説明、きれいな見本画像、安心できる作り手の印象。見に来てくれた人の不安をできるだけ消すことが、集客の仕上げになります。</p>
+  </div>
+
+  <div class="skcard sk-d">
+    <div class="sknum">D</div>
+    <div class="skhead">また来てもらう</div>
+    <p>新しい人を呼び続けるのは、正直大変です。だからこそ、一度つながった人に「また来てもらう」仕組みを意識して作ります。Etsyのお気に入り登録、SNSのフォロー、noteのフォロー。一度「いいな」と思ってくれた人が、次の新作も見てくれる。新規を追いかけるより、ずっと楽で確実です。派手ではないけれど、長く続けるほど効いてくる。コツコツ積み上げるのが得意な人に向いた、地に足のついた集客です。Etsyは「お気に入りに入れてくれた人に向けた割引」「リピートのお客さんだけに向けた割引」などの設定ができます。こういうものを取り入れることは非常に有効です。</p>
+  </div>
+
+  <div class="skclose">集客は、作ることよりずっと根気がいります。正直に言うと、このツールを作った私自身、ここが一番苦手で、一番苦労してきました。でも、やってみて分かったことがあります。全部を完璧にやる必要はない、ということです。4つのうち、自分が続けられそうなものを1つか2つ選んで、コツコツ続ける。できないことを無理にやっても、結局続きません。だからこそ、自分に合ったやり方を、細く長く。それだけでも、何もしないのとは大きく変わってきます。この大切さを、どうしても誠実にお伝えしたくて、この項目を作りました。</div>
+</div>
+
+<!-- ===== このガイドについて ===== -->
+<div class="screen" id="about">
+  <div class="nav"><button class="btn-text" onclick="show('home')">← 最初に戻る</button></div>
+  <div class="detail-head"><h2 class="maru dhname">このガイドの読み方</h2></div>
+
+  <div class="block">
+    <h3 class="about-h">「始めやすさ」について</h3>
+    <p class="ptxt">そのジャンルを「始めるまでの手軽さ」を、3段階で表しています。</p>
+    <ul class="dlist">
+      <li><b>かんたん</b>…登録すれば比較的すぐ始められる</li>
+      <li><b>ふつう</b>…多少の準備やある程度の慣れも必要</li>
+      <li><b>要準備</b>…作るためのツールや知識など、それなりにまとまった準備がいる</li>
+    </ul>
+    <p class="ptxt" style="margin-top:10px;font-size:13px">※これは「始めるまで」の手軽さです。始めやすい＝稼ぎやすい、ではありません。</p>
+  </div>
+
+  <div class="block">
+    <h3 class="about-h">「稼ぐ難しさ」について</h3>
+    <p class="ptxt">収益につなげる難しさを★の数で表しています。★が多いほど難しいという意味になります。見ていくと気づくと思うのですが、★の数は最低でも3つです。それ以下のジャンルはないです。一番やさしいものでも★3、という前提で見てください。</p>
+  </div>
+
+  <div class="aboutclose">
+    この指標は、これまでの経験とAIによる調査をすり合わせたリアルな判断です。そこには「どれもそんなに簡単に稼げるものはない」という判断結果が表れています。いいことばかりを並べず、たとえ始められても「実際に稼ぐことの大変さ」を正直にお伝えする。それは「思っていたのと違った」を減らして、遠回りしてほしくないからです。
+  </div>
+</div>
+
+
+</div>
+
+<script>
+const GENRES = {"canva":{"name":"Canvaテンプレート","cardCatch":"デザインの「型」を作って売る。AIで効率よく量産できる","catch":"誕生日会や結婚式の招待状、SNS投稿など、編集して使える「デザインの型」を売る。AIで量産しやすい。","ease":"かんたん","hard":3,"cost":"月数千円程度（Pro必須）","market":"海外7：国内3","money":"1点の単価は小さめだが、テンプレは一度作れば繰り返し売れる「ストック型」。販売にはProプラン必須・再販禁止などCanva特有のルールをしっかり押さえながら、購入者のニーズを意識して制作することがポイント。","suited":["コツコツ「型」を量産するのが苦じゃない人","流行のデザインやターゲットのニーズを察知して取り入れられる人","細かい調整やレイアウトを整えるのが苦じゃない人"],"notSuited":["1点をじっくり作り込みたい職人タイプの人","売れるまで待てず、すぐ結果がほしい人","流行の察知やリサーチ自体が苦痛な人"],"pitfalls":["テンプレ販売は実質Proプランが前提（編集できるリンクの発行にProが要る。なお素材の再販売は禁止）","デザインに有料素材を使うと無料プランの購入者が開けないため、納品は無料素材で","1点の単価が低いので、点数を揃えないと収益が見えにくい"],"ai":"AIで素材・キャッチコピー・構成のアイデアを量産でき、テンプレの「中身の文章」もAIで一気に作れる。ただしレイアウトを整えるのはCanva上での手作業。AIで土台、仕上げは自分、という分担が合う","firstGoal":"まず10〜20点並べて、月1〜2件の販売を体験する","roadmap":["売れているテンプレートを調査して共通点を見つける","自分の得意なテーマを決めて、まず10点作る","タイトル・タグをAIと整えて、お気に入りに入るまでコツコツと商品数を増やし続ける"],"platforms":"Etsy / Creative Market / minne","cat":"make"},"png":{"name":"デジタル素材・画像の販売","cardCatch":"クリップアート・ポスター・カードなどをデータで売る。初心者が一番始めやすい","catch":"イラスト・クリップアート・飾る用の1枚絵を「データ」として売る。AIと相性◎で、初心者が一番始めやすい","ease":"ふつう","hard":4,"cost":"ほぼ0円〜月数千円（AI画像ツールを使う場合）","market":"海外6：国内4","money":"1点売り切りの積み上げ型。差別化できれば手応えは早めだが、簡単なだけに競合は激戦。数を揃えて、埋もれない工夫が要る。","suited":["デザインやものづくりが好きな人","自分らしい世界観・テイストを決めて作り続けられる人","ある程度細かい作業も出てくるので、それが苦じゃない人"],"notSuited":["毎回バラバラのテイストで作成したい気分屋タイプ","透過・解像度などの地味な画像処理が面倒な人","1点ずつじっくり売りたい人（素材は量が前提）"],"pitfalls":["AIで作った画像をそのまま売ると規約NGのプラットフォームがある","透過処理や解像度など画像処理が甘いと低評価につながる","テイストが定まらないとショップの「顔」ができず埋もれる","「作りたいもの」と「売れるもの」は必ずしも一致しない"],"ai":"画像そのものをAI画像生成で作れる時代になり、初心者の入り口が一気に広がった。AIで「どんなテイスト・テーマが需要あるか」を整理し、AIでデザインも生成。さらにAIで商品説明やタグも量産できる。ほぼAI依存で出来上がる。ただし大事なのは「自分らしさ」を必ず一さじ入れること。AI生成だけでは埋もれるだけ。","firstGoal":"統一テイストのセット商品を3〜5セット並べる","roadmap":["好きなテイストを1つに絞り、見本を5点作る","透過PNG・複数解像度を販売用に処理して販売する","季節・行事ものを足して商品を増やし、リピート訪問を狙う"],"platforms":"Etsy / Creative Market / BOOTH","cat":"make"},"pod":{"name":"Print on Demand","cardCatch":"デザインを登録するだけ。印刷・発送は業者まかせの在庫ゼロ物販","catch":"デザインを登録するだけ。注文が入ると業者が印刷・発送する在庫ゼロの物販。Tシャツ・グッズ中心","ease":"ふつう","hard":4,"cost":"ほぼ0円（登録無料・サンプル購入のみ実費）","market":"海外8：国内2","money":"1点売れて数百円の積み上げ型。ただし印刷・発送を業者に任せる分、取り分は小さい。在庫リスクはないが、レビューや実績がたまるまで時間がかかる。「楽に始められるが、1枚あたりの利益は薄い」","suited":["在庫を持たず、自分で発送作業などしたくない人","新しいアイデアやデザインが思いつくタイプ","デザインの大量投入を根気強く続けられる人"],"notSuited":["競合の激しさに心が折れやすい人","印刷品質を自分の手でコントロールしたい人","1点ずつ丁寧に作り込みたい人"],"pitfalls":["市場が飽和していて、ありきたりな文字デザインは全く売れない","印刷品質・色味は業者依存で、自分では直せない","プラットフォームの規約変更やアカウント審査リスクがある","印刷・発送を業者に任せる分、自分の取り分（利益率）が小さい。1枚売れても手元に残るのはわずか"],"ai":"基本的にはデジタル画像販売と同じで、AIでニッチなテーマやフレーズを大量に発想し、デザイン部分もAI画像生成で作れる。ただしオリジナリティを表現しないと「どこかで見た」になって埋もれてしまう。","firstGoal":"ニッチを1つ決めて20デザイン投入し、初売上を体験する","roadmap":["狭いニッチ（特定の趣味・職業・ペット種など）を1つ選ぶ","そのニッチ向けに20点デザインを作って投入する","反応のあったテーマを横展開し、売れ筋を厚くする"],"platforms":"Redbubble中心（ほか Etsy POD連携 / SUZURI など）","cat":"make"},"stamp":{"name":"LINEスタンプ","cardCatch":"ゆるいキャラやフレーズをスタンプに。完全無料で試せる","catch":"国内向けの小さなデジタル資産。AIで作る人が増えている、お試し向きのジャンル","ease":"かんたん","hard":5,"cost":"ほぼ0円（登録無料）","market":"国内中心","money":"1セット数十円〜の分配で、分配率も低い。作りやすさから始める人が多いが、売上につながるのはごく一部。「お小遣い感覚で割り切るジャンル」","suited":["キャラや日常フレーズのアイデアを考えるのが好きな人","1セット40個など、まとまった量を根気強く作り切れる人","小さな収益をコツコツ積み上げることを楽しめる人"],"notSuited":["1セットで大きく稼ぎたい人","審査の待ち時間や修正対応に耐えられない人","地道な作業や持続作業が苦手な人"],"pitfalls":["市場が飽和していて、見つけてもらうのは非常に難しい","売上の分配率が低く、利益が小さい","AI画像をスタンプ化する際の規約・審査基準に注意が必要"],"ai":"AIでキャラの企画から制作、バリエーションの量産までできる。フレーズもまとめて一気に生成可能。ただAI任せにせず、自分で調整を加えることで人気スタンプになるチャンスが生まれる。AI依存度の高い商品です。","firstGoal":"まず1セット（40個）を審査通過まで完成させる","roadmap":["キャラと世界観を1つ決め、表情の見本を数点作る","よく使うフレーズ40個をAIと洗い出してセット化する","とにかく審査を通し、反応を見て第2弾の方向を決める"],"platforms":"LINE Creators Market","cat":"make"},"note":{"name":"note有料記事","cardCatch":"自分の経験や知識を記事にして売る。完全無料で始められる","catch":"自分の経験・ノウハウを文章にして売る。資産型の文章コンテンツ","ease":"かんたん","hard":3,"cost":"ほぼ0円","market":"国内中心","money":"無料記事で信頼を積んでから有料記事がぽつぽつ売れる「信頼の後払い型」。いきなりは売れないが、読者がついた後は記事が資産になる","suited":["自分ならではの日記・経験・ノウハウを文章で表現できる人","無料記事から地道に、コンスタントに投稿できる人","自分の失敗や試行錯誤もオープンに出せる人"],"notSuited":["早く有料化して利益を得たい人","コツコツ書き続けるのが続かない人","あまり読書が好きではない人（読むのも好きじゃないと、いいものは書けない）"],"pitfalls":["AIに丸投げでそのまま出すと分かる人には分かる（自分調整は必須）","土台が薄いうちは売れにくい。でも刺されば初期でも売れることがある","有料記事の価値が低いと信頼を失い、継続して売れなくなる","誇大表現は規約・信頼の両面でリスクになる"],"ai":"AIを「壁打ち相手」にして、構成や言い回しを整える。ただし語り手はあくまで自分。体験や結果を盛らず、本当の経験や思いを自分の言葉で調整する使い方がベスト。","firstGoal":"無料記事を5本積み、初めての有料記事を1本出す","roadmap":["無料記事を数本書き、読者の反応を見る","反応のあった記事を深掘り・派生させて読者を増やす","無料→有料の動線（予告・続き物）を意識して育てる"],"platforms":"note / Brain / Tips","cat":"write"},"kindle":{"name":"Kindle書籍・塗り絵本","cardCatch":"電子書籍を出版する。文章でも塗り絵本でもOK、出版は無料","catch":"電子書籍として「本」を出す。文章の本も、塗り絵本のようなビジュアル本も出せる","ease":"要準備","hard":4,"cost":"ほぼ0円（出版無料・表紙制作に実費の場合あり）","market":"国内6：海外4","money":"1冊あたりの印税は小さく、冊数をためて積み上げる「品揃え型」。1冊では動きにくいが、出すほど棚が広がり、売れる確率が上がる。なお塗り絵本は言葉の壁が低く、海外でも売りやすい。","suited":["自分の本を出してみたい、という強い思いのある人","塗り絵本なら、丁寧に統一感を持って仕上げられる人","伝えたいテーマや世界観がはっきりある人"],"notSuited":["文章を書くのが苦手な人","表紙やレイアウトの体裁を整えるのが苦手な人","1冊で大きく当てたいと考えている人"],"pitfalls":["表紙の出来で売り上げが左右されるので、しっかり作る必要あり","1冊あたりの印税は小さく、冊数がないと積み上がらない","塗り絵本の場合、難易度やトーンの統一は想像以上に難しい（AI生成で全て制作するのは実は至難）"],"ai":"文章書籍ならnote同様にAIで構成・推敲、塗り絵本ならAIで線画を量産でき、表紙コピーやカテゴリー選定もAIで詰められる。ただし塗り絵本はAIでトーンや線を全ページ統一することは実際は難しい。文章や構成についてもAIに頼りつつ、最終的には自分の力で作り上げる覚悟が要る。","firstGoal":"薄くてもいいのでまずは1冊を完成・出版し、出版の流れを掴む","roadmap":["テーマと形式（読み物 or 塗り絵）を1つ決める","1冊分の中身と表紙を作り、KDPで出版する","説明文・表紙を改善しつつ2冊目以降を足す"],"platforms":"Amazon KDP","cat":"write"},"stock":{"name":"写真・AI画像素材（ストック）","cardCatch":"写真やAI画像をストックサイトに登録。DLされるたびに収益","catch":"ストックサイトに素材を登録して、ダウンロードされるたびに収益を得る。AIと相性がよさそうに見えて、実は今いちばん逆風の分野","ease":"ふつう","hard":5,"cost":"ほぼ0円〜月数千円（登録無料・AI画像ツールを使う場合は月額）","market":"海外8：国内2","money":"1DLあたり数円〜数十円の超・積み上げ型。数百点登録して、やっと意味のある額になるかどうか。しかも審査を通っても、ダウンロードされなければ収益はゼロ。「狭き門を通っても、売れる保証はない」世界","suited":["大量の素材を淡々と登録し続けられる人","商業的に需要のあるテーマを意識して作れる人","1点あたりの収益が小さくても、長く続けられる人"],"notSuited":["すぐにまとまった収益がほしい人","少数精鋭で勝負したい人","審査落ちの修正・再申請にうんざりしやすい人"],"pitfalls":["審査基準が厳しく、登録初期は落ちることが多い（AI画像は特に「もう似たものがある」と落とされやすい）","審査が通って販売されても、DLされないと利益ゼロ","AI生成素材を受け付けないサイトが増えており、受け入れ可否も突然変わる","AI生成であることの申告が必須。隠すと規約違反・アカウント停止のリスク"],"ai":"一見、AIを最も活かせそうな分野。でも実際はAI画像の急増で各サイトが審査を厳格化し、受け入れ停止も相次いでいる。むしろリアルな写真・独自性のある素材の方が強いことも。「AIで量産」が通用しにくくなっている、変化の激しい分野です","firstGoal":"まず1サイトの審査を通し、登録の流れと審査基準を体で掴む","roadmap":["今もAI素材を受け入れているサイトを確認して選ぶ（状況は頻繁に変わる）","商業需要のあるテーマで、独自性を意識した素材を作る","審査を通しながら点数を積み、売れる傾向を見て厚くする"],"platforms":"Adobe Stock など（※AI素材の受け入れ可否はサイトごとに異なり、頻繁に変わる。登録前に必ず最新の規約を確認）","cat":"make"},"snsAffi":{"name":"SNS×アフィリエイト・楽天ROOM","cardCatch":"SNSや楽天ROOMで商品を紹介して収益を得る。結果は早いが続けるのが命","catch":"Threads・Instagram・楽天ROOMなどで商品を紹介。すぐ動くが、発信を止めると止まってしまう「連動型」","ease":"かんたん","hard":3,"cost":"ほぼ0円","market":"国内中心","money":"紹介リンク経由で買われると報酬が入る。結果は出やすく、早ければ数週間で初成約も。ただし利益率は低く、発信を止めると見てもらえなくなる。発信と収益は連動していて、「続けている間は動く、労働型に近い紹介収入」。なお楽天やAmazonなどでは、紹介した物以外が買われても報酬の対象になる独特の仕組みがある（※こうした仕組みや料率は変わることがあります）。","suited":["毎日コツコツ発信を続けられる人","自分がいいと思った物を気軽に勧めるのが好きな人","フォロワーとの交流（いいね・フォロー）を楽しめる人"],"notSuited":["一度作ったら放置で稼ぎたい人（資産型を求める人）","発信の継続が負担に感じる人","大きな単価をいきなり狙いたい人"],"pitfalls":["発信を止めると、伴って見てもらえなくなり、収益のチャンスが激減する","1件あたりの利益率が低く、数を出さないとまとまらない（高い商品が売れれば大きいが、高額品はなかなか売れない）","楽天ROOMには、いいね・フォローを返し合う独特の文化があり、これにはまると地味に手間と時間がかかる"],"ai":"AIで投稿文のバリエーションや切り口を量産できる。ただしSNSは「人柄」が出るほど伸びるので、AIだけに頼らず自分の言葉を混ぜるのがコツ","firstGoal":"まず2週間〜1ヶ月、毎日発信を続けて初成約を体験する","roadmap":["紹介したいジャンル（美容・暮らしなど）を1つ決める","毎日発信しながら、反応のいい商品・切り口を見つける","伸びた投稿を軸に、継続して発信を回す"],"platforms":"Threads / Instagram / 楽天ROOM / 各種ASP","cat":"recommend"},"blogAffi":{"name":"ブログ×アフィリエイト","cardCatch":"ネット副業の元祖といえる王道。育てば資産になるが、ライバルも多い","catch":"ネット副業の元祖ともいえる、最も古い王道。記事を書いて検索から読者を集め、紹介リンクから収益を得る。育てば資産になるが、その分ライバルも多い「積み上げ型」","ease":"ふつう","hard":4,"cost":"ほぼ0円〜年1万円弱（無料ブログは0円。独自ドメイン・サーバーは実費）","market":"国内9：海外1","money":"記事が検索で読まれ、紹介リンク経由で買われて初めて収益になる「種まき・後払い型」。半年〜1年は無収益が普通だが、検索上位に育った記事は、放置でも長く稼いでくれる。SNS型と違い、止めても消えにくいのが強み","suited":["答えがすぐ出なくても、書き続けられる粘り強い人","自分が本当に使った物を、丁寧にしっかり紹介できる人","検索する人が何を知りたいかを考えて記事を作れる人"],"notSuited":["数ヶ月で結果が出ないと心が折れる人","すぐに手応えがほしい人（それならSNS型が向く）","コツコツ記事を積むのが続かない人"],"pitfalls":["検索で上位を取るのが年々難しく、成果が出るまでとにかく長い","AIで量産した薄い記事は評価されにくく、逆効果になることも","広告であることの表示（PR表記など）のルールを守らないとリスク"],"ai":"AIで構成案・見出し・情報整理を効率化できる。ただし体験と本音は自分の言葉で書くこと。AIは「下書きの相棒」で、最終的な信頼は自分が担保する使い方が合う","firstGoal":"自分が使った物のレビューを、正直に10記事書き切る","roadmap":["得意・好きなジャンルを1つに絞る","自分が実際に使った物のレビューを中心に記事を貯める","アクセスの集まった記事を改善し、紹介リンクを見直す"],"platforms":"WordPress / はてなブログ / A8.net / もしもアフィリエイト / 楽天・Amazonアフィリエイト","cat":"recommend"},"video":{"name":"動画コンテンツ","advanced":true,"cardCatch":"育って続けば資産になるが、継続・内容・編集すべての力が必要","catch":"YouTubeやショート動画で発信する。継続・内容・編集力のどれもが高いハードルになる上級者向け。その分、軌道に乗れば専業も狙える、夢の大きいジャンル","ease":"要準備","hard":5,"cost":"ほぼ0円〜（編集ソフト・素材代）","market":"テーマ次第","money":"再生数・広告・案件で収益になるが、収益化の条件を満たすまで半年〜数年かかることも。しかも、どんなにバズっても継続しないと収益化できないのがYouTubeの構造","suited":["撮る・編集する・発信するを、内容を伴って続けられる人","顔出しありなし、どちらでも一貫して続けられる人","すでに固い上位層がいる中で、新しい切り口を出せる人"],"notSuited":["アイデア力や継続力に自信がない人","短期で収益がほしい人","撮影や編集の手間に自信がない人"],"pitfalls":["育てば大きな資産になる一方、軌道に乗る前に大半が辞めていく「内容と継続、両方が要る世界」","各ジャンルにファンの付いた上位層がいて、新参者が食い込むのは大変","ショートは比較的バズりやすいが、継続しないと収益化にたどり着けない","編集に時間がかかり、本数を出すのが想像以上に大変"],"ai":"AIで台本・構成を作り、AI音声やAI画像で素材も用意できる。AIショートも作れるが、勝つにはアイデアと新しさが要る。そして「続ける習慣」と「中身の質」だけはAIが肩代わりできない。ここが本質的な壁","firstGoal":"まず10本を投稿し切って、自分が続けられるか・内容を出せるかを試す","roadmap":["テーマと形式（通常動画かショートか、顔出しの有無）を決める","AIで台本を効率化しつつ、まず10本投稿してみる","反応を見て、続けられそうなら頻度と質を上げていく"],"platforms":"YouTube / TikTok / Instagramリール など","cat":"adv","advReason":"始めるだけなら誰でもできますが、継続・内容・編集のすべてが必要で、成果を出すには時間がかかるため、上級者向けとしています。"},"audio":{"name":"音声コンテンツ","advanced":true,"cardCatch":"声で発信する。動画より手軽だが収益化はゆるやか。発信を楽しめる人向け","catch":"stand.fmなどで、日常のおしゃべりから、好きなことの解説、物語の朗読まで、自由に声で発信する。「自分のラジオ番組を持つ」イメージ。スマホひとつ・顔出しなしで手軽に始められるが、収益化はゆるやかな、発信を楽しむ人向けのジャンル","intro":"音声配信って？ スマホのアプリ（stand.fmなど）で、録音した3〜15分くらいのトークを「自分のラジオ番組」として投稿する仕組み。聞き手はサムネとタイトルから選んで、家事や移動の合間に耳で聞きます。顔出し不要、生放送もできます。","ease":"かんたん","hard":4,"cost":"ほぼ0円","market":"国内中心","money":"主な収入は、再生やリスナーの反応に応じたポイントと、ライブ配信中の投げ銭。どちらも1回あたりは小さく、まとまった額にするにはリスナーを育てる時間が要る。音声だけで大きく稼ぐのは、正直まだ難しい","suited":["話すことが好きで、マイペースに続けられる人","顔は出したくないけど、発信してみたい人","文章より、話して伝える方が向いている人"],"notSuited":["始めてすぐ、まとまった収益がほしい人","話すより、文章で表現する方が好きな人","手応えを感じるまでの時間に、耐えられない人"],"pitfalls":["すぐには聞かれない。リスナーが付くまで時間がかかり、辞めていく人も多い","音声単体での収益化は弱く、大きく稼ぐのは難しい","競合は他より少なめだが、「無名でもすぐ人気」になれるわけではない"],"ai":"AIで話す内容の構成メモや台本を準備でき、文字起こし・要約のAIツールも増えている。ただし「声の人柄」や「続ける習慣」はAIの代わりがきかない。メモに頼りすぎず、自分の言葉で話すのがコツ。なお、フォロワー数は自分にしか見えない仕様なので、人目を気にせず始めやすい","firstGoal":"他の発信の補助として、まず10本ゆるく配信してみる","roadmap":["話すテーマの軸を1つ決める","メモを用意して、まず10本ほど収録・配信する","反応を見ながら、自分のペースで続ける"],"platforms":"stand.fm / Voicy / Spotifyポッドキャスト","cat":"adv","advReason":"始めるのはとても簡単ですが、リスナーを増やして収益につなげるには時間と工夫が要るため、上級者向けとしています。"}};
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// 星を描画（稼ぐ難しさ：多いほど難しい・5段階で3〜5使用）
+function starHtml(n){
+  let s='';
+  for(let i=1;i<=5;i++){ s += i<=n ? '★' : '<span class="off">★</span>'; }
+  return '<span class="stars">'+s+'</span>';
+}
+
+// ===== 質問ロジック =====
+const QUESTIONS=[
+  {q:"あなたがやってみたいのは、どれに近いですか？",
+   opts:[
+     {t:"イラストやデザインなど、何かを作って売りたい",v:"make"},
+     {t:"文章や知識を、記事や本にして売りたい",v:"write"},
+     {t:"好きな商品やサービスを紹介して収益にしたい",v:"recommend"},
+     {t:"動画や音声で発信したい（上級者向け）",v:"adv"}
+   ]}
+];
+let qa=[];
+function startQuiz(){ qa=[]; renderQuiz(0); show('quiz'); }
+function renderQuiz(i){
+  const Q=QUESTIONS[i];
+  let h='<p class="qtext">'+Q.q+'</p><div class="qopts">';
+  Q.opts.forEach(o=>{ h+='<button class="qopt" onclick="answer('+i+',\u0027'+o.v+'\u0027)">'+o.t+'</button>'; });
+  h+='</div>';
+  document.getElementById('quizBody').innerHTML=h;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(i,v){
+  qa[i]=v;
+  if(i<QUESTIONS.length-1){ renderQuiz(i+1); }
+  else{ showQResult(); }
+}
+function filterGenres(){
+  const dir=qa[0];
+  let hit=[];
+  if(dir==='make') hit=['canva','png','pod','stamp','stock'];
+  else if(dir==='write') hit=['note','kindle'];
+  else if(dir==='recommend') hit=['snsAffi','blogAffi'];
+  else if(dir==='adv') hit=['video','audio'];
+  return hit;
+}
+function showQResult(){
+  const hit=filterGenres();
+  const all=Object.keys(GENRES);
+  const others=all.filter(k=>!hit.includes(k));
+  document.getElementById('qresultList').innerHTML=hit.map(cardHtml).join('');
+  document.getElementById('qotherList').innerHTML=others.map(cardHtml).join('');
+  document.getElementById('qotherList').style.display='none';
+  document.getElementById('qotherToggle').textContent='＋ ほかのジャンルも見る';
+  show('qresult');
+}
+function toggleOther(){
+  const el=document.getElementById('qotherList');
+  const tg=document.getElementById('qotherToggle');
+  if(el.style.display==='none'){ el.style.display='flex'; tg.textContent='− ほかのジャンルを閉じる'; }
+  else{ el.style.display='none'; tg.textContent='＋ ほかのジャンルも見る'; }
+}
+// カード1枚分のHTML（一覧と共通利用）
+const CATLABEL={make:'作る系',write:'書く系',recommend:'紹介系',adv:'上級者向け'};
+function cardHtml(key){
+  const g=GENRES[key];
+  const cat=g.cat||'make';
+  return '<button class="gcard" onclick="renderDetail(\u0027'+key+'\u0027)">'+
+    '<span class="cattag cattag-'+cat+'">'+CATLABEL[cat]+'</span>'+
+    '<div class="gname">'+g.name+'</div>'+
+    '<div class="gcatch">'+g.cardCatch+'</div>'+
+    '<div class="metrics">'+
+      '<span class="metric">始めやすさ <b>'+g.ease+'</b></span>'+
+      '<span class="metric">稼ぐ難しさ '+starHtml(g.hard)+'</span>'+
+    '</div></button>';
+}
+
+// 一覧カードを描画
+function renderList(){
+  const catOrder={make:0,write:1,recommend:2,adv:3};
+  const order = Object.keys(GENRES).sort((a,b)=>catOrder[GENRES[a].cat]-catOrder[GENRES[b].cat]);
+  document.getElementById('cardlist').innerHTML = order.map(cardHtml).join('');
+}
+
+// 箇条書きリスト生成
+function ulHtml(arr){
+  return '<ul class="dlist">'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+
+// 詳細画面を描画
+function renderDetail(key){
+  const g=GENRES[key];
+  const I={
+    money:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#9a7414" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>',
+    pit:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="'+'#b5673f'+'" stroke-width="2"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>',
+    ai:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#234f4b" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.5.5 1 1.2 1 2h6c0-.8.5-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+    goal:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#2f6b66" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#2f6b66"/></svg>',
+    road:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#234f4b" stroke-width="2"><path d="M5 19l4-14M15 19l4-14M9 9h6M8 14h6"/></svg>',
+    ok:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#234f4b" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>',
+    ng:'<svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="#b5673f" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  let h='<div class="panel">';
+  if(g.intro){ h+='<div class="introbox">'+g.intro+'</div>'; }
+  h+='<div class="detail-head dh-'+(g.cat||'make')+'"><h2 class="maru dhname">'+g.name+(g.advanced?'<span class="advtag light">上級者向け</span>':'')+'</h2></div>';
+  if(g.advReason){ h+='<div class="advreason"><b>なぜ「上級者向け」？</b>'+g.advReason+'</div>'; }
+  h+='<p class="sec-lead">'+g.catch+'</p>';
+  h+='<div class="metrics">'+
+    '<span class="metric">始めやすさ <b>'+g.ease+'</b></span>'+
+    '<span class="metric">稼ぐ難しさ '+starHtml(g.hard)+'</span>'+
+    '<span class="metric">費用 <b>'+g.cost+'</b></span>'+
+    '<span class="metric">マーケット <b>'+g.market+'</b></span></div>';
+  h+='<div class="moneybox"><div class="mlabel">'+I.money+'お金の入り方</div><p>'+g.money+'</p></div>';
+  h+='<div class="block two"><div class="okbox"><h3 class="ok">'+I.ok+'向いている人</h3>'+ulHtml(g.suited)+'</div>'+
+     '<div class="ngbox"><h3 class="ng">'+I.ng+'向いていない人</h3>'+ulHtml(g.notSuited)+'</div></div>';
+  h+='<div class="pitbox"><div class="plabel">'+I.pit+'大変なところ・落とし穴</div><ul>'+g.pitfalls.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  h+='<div class="aibox"><div class="ailabel">'+I.ai+'AIの活用ポイント</div><p>'+g.ai+'</p></div>';
+  h+='<div class="goalbox"><div class="goallabel">現実的な最初の目標</div><div class="goaltxt">'+g.firstGoal+'</div></div>';
+  h+='<div class="block"><h3>'+I.road+'はじめの一歩・ロードマップ</h3><ol class="rmap">'+g.roadmap.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  h+='<div class="platforms">使う場所　<b>'+g.platforms+'</b></div>';
+  h+='<button class="btn-main" onclick="show(\u0027shukyaku\u0027)">→ どのジャンルも共通「集客」の話を読む</button>';
+  h+='</div>';
+  document.getElementById('detailBody').innerHTML=h;
+  show('detail');
+}
+
+renderList();
+</script>
+</body>
+</html>
